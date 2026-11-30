@@ -190,9 +190,9 @@ export default function AboutSection() {
 
             {/* Main Heading */}
             <h2 className="text-3xl sm:text-4xl font-Exo lg:text-5xl font-extrabold tracking-tight text-white mb-6 leading-tight">
-              Turning Ideas Into{" "}
+              Building Scalable Solutions{" "}
               <span className="bg-linear-to-r from-cyan-400 via-sky-300 to-blue-500 bg-clip-text text-transparent">
-                Digital Experiences
+                Through Technology
               </span>
             </h2>
 
@@ -208,34 +208,29 @@ export default function AboutSection() {
             >
               <div className="space-y-3 text-[15px] font-Space-Grotesk sm:text-base lg:text-[17px] leading-8 text-slate-300">
                 <p>
-                  I&apos;m a Computer Science student from Bangladesh and an
-                  aspiring{" "}
+                  I&apos;m a Computer Science and Technology student from Bangladesh and a {" "}
                   <span className="font-medium text-white">
-                    Full-Stack Developer
+                    Full-Stack Developer (MERN)
                   </span>{" "}
-                  passionate about building modern, responsive, and
-                  user-friendly web applications.
+                  passionate about building modern, responsive, and scalable web applications that solve real-world problems.
                 </p>
 
                 <p>
-                  I build interactive user interfaces using{" "}
+                 I specialize in frontend development using{" "}
                   <span className="font-medium text-cyan-300">
-                    React, Next.js, JavaScript, and TypeScript
+                    React.js, Next.js, JavaScript, and TypeScript
                   </span>
-                  . I&apos;m also expanding my backend development skills with{" "}
+                  , with backend expertise in{" "}
                   <span className="font-medium text-blue-300">
-                    Node.js, Express.js, and MongoDB
+                    Node.js, Express.js, and MongoDB.
                   </span>
-                  , while exploring API development, authentication, and
-                  database management.
+                   I have hands-on experience developing RESTful APIs, implementing secure authentication systems, integrating payment solutions, and managing databases to build complete web applications.
                 </p>
 
                 <p>
-                  Through hands-on projects, I&apos;m continuously improving my
-                  problem-solving skills, writing maintainable code, and
-                  learning to build{" "}
+                  Through practical projects, I continuously strengthen my problem-solving abilities, explore modern development practices, and focus on writing clean, maintainable code. My goal is to deliver efficient, reliable, and user-centered{" "}
                   <span className="font-medium text-white">
-                    reliable, scalable, and full-stack web applications.
+                    digital solutions while growing as a professional software developer.
                   </span>
                 </p>
               </div>

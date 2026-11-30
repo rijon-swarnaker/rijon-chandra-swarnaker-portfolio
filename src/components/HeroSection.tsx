@@ -100,7 +100,7 @@ export default function HeroSection() {
               className="text-5xl  sm:text-5xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.1] mb-6"
             >
               <span className="bg-linear-to-r font-Exo from-cyan-400 via-sky-300 to-blue-500 bg-clip-text text-transparent">
-                Aspiring Full-Stack Developer
+                Full-Stack Developer (MERN)
               </span>
             </motion.h1>
 
@@ -109,13 +109,13 @@ export default function HeroSection() {
               variants={itemVariants}
               className="text-sm sm:text-lg font-Space-Grotesk text-slate-300 mb-2 max-w-2xl leading-relaxed"
             >
-              Building modern web experiences with clean code, thoughtful design, and a passion for learning.
+              Crafting scalable, secure, and high-performance web applications with modern technologies and a strong focus on user experience.
             </motion.p>
             <motion.p
               variants={itemVariants}
               className="text-sm sm:text-lg font-Space-Grotesk  text-slate-300 mb-8 max-w-2xl leading-relaxed"
             >
-              I&apos;m a Computer Science student passionate about building responsive, user-friendly web applications with React and Next.js, while expanding my skills in backend development and database technologies.
+              I&apos;m a Full-Stack Developer specializing in the MERN stack, with experience in React.js, Next.js, TypeScript, Node.js, Express.js, and MongoDB. I build responsive user interfaces, develop secure RESTful APIs, implement authentication systems, and integrate payment solutions. Committed to writing clean, maintainable code and delivering seamless digital experiences.
             </motion.p>
 
             {/* Action Buttons */}
