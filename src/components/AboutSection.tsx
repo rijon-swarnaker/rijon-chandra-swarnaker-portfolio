@@ -76,8 +76,8 @@ export default function AboutSection() {
   e.preventDefault();
 
   const link = document.createElement("a");
-  link.href = "/Rijon-Chandra-Swarnaker-CV.pdf";
-  link.download = "Rijon-Chandra-Swarnaker-CV.pdf";
+  link.href = "/RIJON_SWARNAKR_(Resume).pdf";
+  link.download = "RIJON_SWARNAKR_(Resume).pdf";
 
   document.body.appendChild(link);
   link.click();
