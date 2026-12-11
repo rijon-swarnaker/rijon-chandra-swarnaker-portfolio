@@ -16,9 +16,9 @@ export default function HeroSection() {
       transition: shouldReduceMotion
         ? { duration: 0 }
         : {
-            staggerChildren: 0.12,
-            delayChildren: 0.1,
-          },
+          staggerChildren: 0.12,
+          delayChildren: 0.1,
+        },
     },
   };
 
@@ -30,9 +30,9 @@ export default function HeroSection() {
       transition: shouldReduceMotion
         ? { duration: 0 }
         : {
-            duration: 0.6,
-            ease: [0.22, 1, 0.36, 1] as const,
-          },
+          duration: 0.6,
+          ease: [0.22, 1, 0.36, 1] as const,
+        },
     },
   };
 
@@ -87,7 +87,7 @@ export default function HeroSection() {
               variants={itemVariants}
               className="text-base sm:text-3xl font-Exo font-medium  text-slate-300  mb-2"
             >
-              
+
               Hi, I&apos;m{" "}
               <span className="text-white text-2xl  font-bold sm:text-4xl tracking-tight">
                 Rijon Chandra Swarnaker
@@ -97,20 +97,20 @@ export default function HeroSection() {
             {/* Main Heading */}
             <motion.h1
               variants={itemVariants}
-              className="text-5xl  sm:text-5xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.1] mb-6"
+              className="text-3xl  sm:text-5xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.1] mb-6"
             >
               <span className="bg-linear-to-r font-Exo from-cyan-400 via-sky-300 to-blue-500 bg-clip-text text-transparent">
                 Full-Stack Developer (MERN)
               </span>
             </motion.h1>
-
-            {/* Description */}
-            <motion.p
+            {/* 
+            Description */}
+            {/* <motion.p
               variants={itemVariants}
               className="text-sm sm:text-lg font-Space-Grotesk text-slate-300 mb-2 max-w-2xl leading-relaxed"
             >
               Crafting scalable, secure, and high-performance web applications with modern technologies and a strong focus on user experience.
-            </motion.p>
+            </motion.p> */}
             <motion.p
               variants={itemVariants}
               className="text-sm sm:text-lg font-Space-Grotesk  text-slate-300 mb-8 max-w-2xl leading-relaxed"
@@ -241,9 +241,9 @@ export default function HeroSection() {
                 shouldReduceMotion
                   ? {}
                   : {
-                      y: [0, -10, 0],
-                      rotate: [0, 2, 0],
-                    }
+                    y: [0, -10, 0],
+                    rotate: [0, 2, 0],
+                  }
               }
               transition={{
                 duration: 5,
@@ -271,9 +271,9 @@ export default function HeroSection() {
                 shouldReduceMotion
                   ? {}
                   : {
-                      y: [0, 10, 0],
-                      rotate: [0, -2, 0],
-                    }
+                    y: [0, 10, 0],
+                    rotate: [0, -2, 0],
+                  }
               }
               transition={{
                 duration: 6,
