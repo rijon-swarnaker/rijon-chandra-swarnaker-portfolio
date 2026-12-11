@@ -121,7 +121,7 @@ export default function HeroSection() {
             {/* Action Buttons */}
             <motion.div
               variants={itemVariants}
-              className="flex items-center gap-4 w-full mb-10  "
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 w-full mb-10"
             >
               <motion.div
                 whileHover={shouldReduceMotion ? {} : { scale: 1.03 }}
@@ -130,8 +130,7 @@ export default function HeroSection() {
               >
                 <a
                   href="/projects"
-                  // onClick={(e) => handleScrollTo(e, "projects")}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 md:px-6 py-3.5 rounded-xl font-semibold text-sm bg-linear-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all duration-200"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm bg-linear-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all duration-200"
                 >
                   <span>Explore My Projects</span>
                   <ArrowRight className="w-4 h-4" />
@@ -145,7 +144,6 @@ export default function HeroSection() {
               >
                 <a
                   href="/contact"
-                  // onClick={(e) => handleScrollTo(e, "contact")}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm bg-slate-900 border border-slate-700/80 text-slate-200 hover:text-white hover:border-slate-500 hover:bg-slate-850 transition-all duration-200"
                 >
                   <span>Contact Me</span>
@@ -198,103 +196,160 @@ export default function HeroSection() {
             </motion.div>
           </motion.div>
 
-          {/* Right Column: Hero Visual with Animated Floaters */}
-          <div className="lg:col-span-5 relative flex items-center justify-center">
-            {/* Pulsing Ambient Backlight glow */}
-            <div className="absolute inset-0 bg-linear-to-tr from-cyan-500/20 via-blue-500/20 to-purple-500/20 rounded-3xl blur-2xl transform -rotate-3 scale-95 pointer-events-none" />
+          {/* Right Column: Circular Profile Card with Animated Floaters */}
+          <div className="lg:col-span-5 flex items-center justify-center mt-8 mb-4 sm:mt-4 sm:mb-0 lg:mt-0">
+            <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 flex items-center justify-center">
+              {/* Pulsing Ambient Backlight Glow */}
+              <motion.div
+                animate={
+                  shouldReduceMotion
+                    ? {}
+                    : {
+                      scale: [0.95, 1.05, 0.95],
+                      opacity: [0.6, 0.9, 0.6],
+                    }
+                }
+                transition={{
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="absolute inset-0 bg-linear-to-tr from-cyan-500/25 via-blue-500/20 to-purple-500/25 rounded-full blur-2xl pointer-events-none"
+              />
 
-            {/* Profile Card Container */}
-            <motion.div
-              initial={
-                shouldReduceMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, scale: 0.92, y: 20 }
-              }
-              animate={
-                shouldReduceMotion
-                  ? { opacity: 1 }
-                  : { opacity: 1, scale: 1, y: 0 }
-              }
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="relative rounded-3xl p-2 bg-linear-to-b from-slate-700/40 via-slate-800/40 to-slate-900/60 border border-slate-700/60 backdrop-blur-xl shadow-2xl overflow-hidden group max-w-sm sm:max-w-md w-full"
-            >
-              <div className="relative aspect-4/5 rounded-2xl overflow-hidden bg-slate-950">
-                <Image
-                  src="/HeroSection1.png"
-                  alt="Rijon Chandra Swarnaker - Aspiring Full-Stack Developer"
-                  fill
-                  priority
-                  className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                  sizes="(max-width: 768px) 100vw, 420px"
-                />
+              {/* Rotating Subtle Orbital Ring */}
+              <motion.div
+                animate={shouldReduceMotion ? {} : { rotate: 360 }}
+                transition={{
+                  duration: 24,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+                className="absolute -inset-2 sm:-inset-3 rounded-full border border-dashed border-cyan-500/30 pointer-events-none"
+              />
 
-                {/* Subtle gradient vignette */}
-                <div className="absolute inset-0 bg-linear-to-t from-slate-950/85 via-transparent to-transparent opacity-80" />
+              {/* Profile Card Container (Circle) */}
+              <motion.div
+                initial={
+                  shouldReduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, scale: 0.9, y: 20 }
+                }
+                animate={
+                  shouldReduceMotion
+                    ? { opacity: 1 }
+                    : { opacity: 1, scale: 1, y: 0 }
+                }
+                whileHover={shouldReduceMotion ? {} : { scale: 1.02 }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                className="relative w-full h-full rounded-full p-2 sm:p-2.5 bg-linear-to-b from-cyan-400/40 via-slate-700/50 to-blue-500/40 border border-slate-700/60 backdrop-blur-xl shadow-2xl shadow-cyan-500/10 overflow-hidden group"
+              >
+                <div className="relative w-full h-full rounded-full overflow-hidden bg-slate-950 ring-1 ring-white/10">
+                  <Image
+                    src="/HeroSection1.png"
+                    alt="Rijon Chandra Swarnaker - Aspiring Full-Stack Developer"
+                    fill
+                    priority
+                    className="object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
+                    sizes="(max-width: 640px) 256px, (max-width: 1024px) 320px, 384px"
+                  />
 
-                {/* Card overlay badge */}
-              </div>
-            </motion.div>
+                  {/* Subtle circular gradient vignette */}
+                  <div className="absolute inset-0 rounded-full bg-linear-to-t from-slate-950/60 via-transparent to-transparent opacity-75 pointer-events-none" />
+                </div>
+              </motion.div>
 
-            {/* Floating Decorative Element 1: Tech Badge */}
-            <motion.div
-              animate={
-                shouldReduceMotion
-                  ? {}
-                  : {
-                    y: [0, -10, 0],
-                    rotate: [0, 2, 0],
+              {/* Floating Decorative Element 1: Tech Badge */}
+              <motion.div
+                initial={
+                  shouldReduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, scale: 0.85, y: 12 }
+                }
+                animate={
+                  shouldReduceMotion
+                    ? { opacity: 1 }
+                    : { opacity: 1, scale: 1, y: 0 }
+                }
+                transition={{ duration: 0.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute -top-3 -left-3 sm:top-4 sm:-left-6 z-20 pointer-events-none select-none"
+              >
+                <motion.div
+                  animate={
+                    shouldReduceMotion
+                      ? {}
+                      : {
+                          y: [0, -8, 0],
+                          rotate: [0, 1.5, 0],
+                        }
                   }
-              }
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute -top-4 -left-4 sm:-left-6 hidden sm:flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-slate-900/90 border border-cyan-500/30 shadow-xl backdrop-blur-md pointer-events-none"
-            >
-              <div className="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
-                <Code2 className="w-4 h-4" />
-              </div>
-              <div className="text-left">
-                <p className="text-[10px] text-slate-400 leading-none">
-                  Focus &amp; Goal
-                </p>
-                <p className="text-xs font-Exo font-semibold text-white">
-                  Full-Stack Developer
-                </p>
-              </div>
-            </motion.div>
+                  transition={{
+                    duration: 5,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  className="flex items-center gap-2 sm:gap-2.5 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl sm:rounded-2xl bg-slate-900/90 border border-cyan-500/35 shadow-xl shadow-cyan-500/10 ring-1 ring-white/5 backdrop-blur-md"
+                >
+                  <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0">
+                    <Code2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  </div>
+                  <div className="text-left whitespace-nowrap">
+                    <p className="text-[9px] sm:text-[10px] text-slate-400 leading-none mb-0.5">
+                      Focus &amp; Goal
+                    </p>
+                    <p className="text-[11px] sm:text-xs font-Exo font-semibold text-white leading-tight">
+                      Full-Stack Developer
+                    </p>
+                  </div>
+                </motion.div>
+              </motion.div>
 
-            {/* Floating Decorative Element 2: Performance Badge */}
-            <motion.div
-              animate={
-                shouldReduceMotion
-                  ? {}
-                  : {
-                    y: [0, 10, 0],
-                    rotate: [0, -2, 0],
+              {/* Floating Decorative Element 2: Performance Badge */}
+              <motion.div
+                initial={
+                  shouldReduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, scale: 0.85, y: 12 }
+                }
+                animate={
+                  shouldReduceMotion
+                    ? { opacity: 1 }
+                    : { opacity: 1, scale: 1, y: 0 }
+                }
+                transition={{ duration: 0.6, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute -bottom-3 -right-3 sm:bottom-4 sm:-right-6 z-20 pointer-events-none select-none"
+              >
+                <motion.div
+                  animate={
+                    shouldReduceMotion
+                      ? {}
+                      : {
+                          y: [0, 8, 0],
+                          rotate: [0, -1.5, 0],
+                        }
                   }
-              }
-              transition={{
-                duration: 6,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: 0.5,
-              }}
-              className="absolute -bottom-6 -right-4 sm:-right-6 hidden sm:flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-slate-900/90 border border-blue-500/30 shadow-xl backdrop-blur-md pointer-events-none"
-            >
-              <div className="w-7 h-7 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center">
-                <Cpu className="w-4 h-4" />
-              </div>
-              <div className="text-left font-Exo">
-                <p className="text-[10px] text-slate-400 leading-none">
-                  Design
-                </p>
-                <p className="text-xs font-semibold text-white">
-                  Modern &amp; Responsive
-                </p>
-              </div>
-            </motion.div>
+                  transition={{
+                    duration: 6,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: 0.5,
+                  }}
+                  className="flex items-center gap-2 sm:gap-2.5 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl sm:rounded-2xl bg-slate-900/90 border border-blue-500/35 shadow-xl shadow-blue-500/10 ring-1 ring-white/5 backdrop-blur-md"
+                >
+                  <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
+                    <Cpu className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  </div>
+                  <div className="text-left font-Exo whitespace-nowrap">
+                    <p className="text-[9px] sm:text-[10px] text-slate-400 leading-none mb-0.5">
+                      Design
+                    </p>
+                    <p className="text-[11px] sm:text-xs font-semibold text-white leading-tight">
+                      Modern &amp; Responsive
+                    </p>
+                  </div>
+                </motion.div>
+              </motion.div>
+            </div>
           </div>
         </div>
       </div>
